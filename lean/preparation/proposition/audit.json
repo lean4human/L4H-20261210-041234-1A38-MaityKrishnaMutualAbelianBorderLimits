@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0, the natural-index extension gives exactly one ordered pair of empty words.",
+      "clause": "binary-ordered-pairs",
+      "conclusion": "The finite universe in both filters contains each ordered pair once and has cardinality (2^n)^2.",
+      "definitions": "Map a and b to the two Boolean values. A function on Fin n then indexes the n letters in order.",
+      "dependencies": "The alphabet and finitely indexed functions are represented using Bool and Fin from Mathlib.",
+      "hypotheses": "The product of two copies of Word n imposes equal word lengths and keeps the first and second positions distinct.",
+      "nonvacuity": "For every n at least one binary word exists, and for n ≥ 1 both constant-letter words are distinct.",
+      "quantifiers": "The two words vary independently through the same finite carrier at each positive length n.",
+      "scope_and_credit": "The equal-length binary restriction is the scope of Maity and Krishna’s main counts and their §4 question (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths zero and one the proper-border predicates have no eligible factor length, so neither can use the count rule.",
+      "clause": "abelian-equivalence",
+      "conclusion": "Pointwise equality of the two occurrence functions is exactly the abelian equivalence defined in the paper.",
+      "definitions": "The occurrence function on each factor is represented by List.count on the corresponding Boolean list.",
+      "dependencies": "List.ofFn preserves the order of the word, and List.count measures occurrences in the selected factor.",
+      "hypotheses": "The common factor length is supplied by the border predicate. The same two-letter alphabet is used on both sides.",
+      "nonvacuity": "At length two, ab and ba are abelian equivalent since each contains one occurrence of each letter.",
+      "quantifiers": "After choosing the factor length, the count equality must hold for every letter of the two-letter alphabet.",
+      "scope_and_credit": "Page 1 defines abelian equivalence for an alphabet. The frozen target uses its binary specialization in both predicates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval is empty at n = 0 and n = 1. At n ≥ 2 it includes both r = 1 and r = n − 1.",
+      "clause": "internal-border",
+      "conclusion": "The internal predicate asserts that the suffix of the first word and prefix of the second have identical letter counts.",
+      "definitions": "List.ofFn reads the words in index order. Dropping n − r letters of the first and taking r of the second yields the suffix and prefix.",
+      "dependencies": "The predicate uses bounded Finset membership, list operations and Boolean counts provided by Mathlib.",
+      "hypotheses": "The positive proper length interval is exactly 1 ≤ r < n at positive n. Equal factor length follows from the common r.",
+      "nonvacuity": "At n = 2, (aa,ab) has an internal border of length 1 since the two compared letters are both a.",
+      "quantifiers": "There exists a single eligible length r for which the count equality holds for every Boolean letter.",
+      "scope_and_credit": "Definition 1.1 on p. 2 gives the internal direction and the first paragraph of p. 1 gives abelian equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eligible range is empty for lengths zero and one, and permits length 1 at n = 2.",
+      "clause": "external-border",
+      "conclusion": "Existence of the external border means equality of the letter counts for the first prefix and the second suffix.",
+      "definitions": "Taking the prefix of p.1 and dropping the initial n − s letters of p.2 gives the prefix-suffix comparison of Definition 1.1.",
+      "dependencies": "The bounded existential and finite Boolean quantifier support the private decidability instance used by the filters.",
+      "hypotheses": "Each factor has the same positive proper length s. The two border witnesses can differ and their factors can overlap.",
+      "nonvacuity": "At n = 2, (ab,aa) has an external border of length 1 since the two compared letters are both a.",
+      "quantifiers": "The external predicate binds its own existential length, called s in the README and locally named r in Lean, then checks every letter.",
+      "scope_and_credit": "The external direction is from Maity and Krishna’s Definition 1.1 on p. 2 and uses the same abelian equivalence on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The opening of section 2 includes the disjoint case i+j ≤ n and the overlapping case i+j > n for the shortest border lengths.",
+      "clause": "separate-witnesses-and-overlap",
+      "conclusion": "The conjunction accepts the existence of both borders with any combination of valid witnesses, including overlapping factors.",
+      "definitions": "The selected prefixes and suffixes are determined by their respective lengths in the two directed predicates.",
+      "dependencies": "This conjunction combines the local internal and external predicates inside the filter that defines M.",
+      "hypotheses": "Both lengths satisfy their own proper-length bound. All relative positions of the selected factors are permitted.",
+      "nonvacuity": "Example 1.3 gives an external border of length one and an internal border of length four for (aabab,aabba).",
+      "quantifiers": "Each conjunct binds its own border length. The two quantified witnesses belong to the same word pair.",
+      "scope_and_credit": "Definition 1.1 requires both borders. Section 2 explicitly counts the disjoint and overlapping cases for that event.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the eligible border interval is empty, so M(1) = 0 as stated at the start of §2.",
+      "clause": "both-borders-count",
+      "conclusion": "The conjunction admits exactly the mutually abelian-bordered pairs counted by the first density.",
+      "definitions": "M is the cardinality of the finite universe filtered by the conjunction of internal and external border existence.",
+      "dependencies": "Finset.univ, filter and card on the product use the finite word carrier and the two decidable predicates.",
+      "hypotheses": "Both words have the same length and each border is proper. The source includes disjoint and overlapping border factors.",
+      "nonvacuity": "For n ≥ 2 the pair (a^n,a^n) satisfies both predicates, with witnesses of length 1.",
+      "quantifiers": "For each natural index the filter ranges over every ordered pair, with each predicate using its own existential witness.",
+      "scope_and_credit": "Definition 1.1 and the §2 opening on p. 3 give this count, including both parts of the disjoint and overlapping split.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 there are four pairs and both predicates fail on each, giving Mbar(1) = 4 as in §3.",
+      "clause": "neither-border-count",
+      "conclusion": "Pairs with exactly one border are excluded from this count. The count is the numerator of the second density.",
+      "definitions": "Mbar counts the conjunction of the two separate negations from Definition 1.2.",
+      "dependencies": "The same finite universe and private decidability instances support filtering by the two negations.",
+      "hypotheses": "The universe still contains all ordered equal-length binary pairs, with the same positive proper ranges for possible borders.",
+      "nonvacuity": "For positive n the pair (a^n,b^n) passes the neither-border filter because every eligible comparison has different counts.",
+      "quantifiers": "For each index, each ordered pair is selected only if both existential border tests fail.",
+      "scope_and_credit": "Definition 1.2 on p. 2 and the opening of §3 on p. 25 give the neither-border count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean gives a density at n = 0 with positive denominator. Adding that single term leaves the limit at infinity unchanged.",
+      "clause": "both-borders-limit",
+      "conclusion": "The first conjunct requires convergence to some real number, as asked by the first limit in §4 question (1).",
+      "definitions": "M is the count of pairs with both borders. Casting it to ℝ and dividing by 4^n agrees with division by 2^{2n}.",
+      "dependencies": "The frozen obligation uses Mathlib’s real division, atTop and the real neighborhood filter, together with the local count M.",
+      "hypotheses": "At each positive index both words have length n over two letters, so the number of ordered pairs is 2^n times 2^n.",
+      "nonvacuity": "There are arbitrarily large positive lengths and the denominator 4^n is strictly positive for every natural index.",
+      "quantifiers": "The first conjunct binds its own real limit L and Tendsto uses the entire natural-index tail.",
+      "scope_and_credit": "Maity and Krishna pose the existence question. The fixed TrureTuring result supplies the witness 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The added zero index has exactly one pair with neither border and denominator one. Eventual convergence is unaffected.",
+      "clause": "neither-border-limit",
+      "conclusion": "The second conjunct requires real convergence of the neither-border density, independently of the value of the first limit.",
+      "definitions": "Mbar is the count of pairs with neither border, cast to ℝ before normalizing by 4^n = 2^{2n}.",
+      "dependencies": "The frozen obligation uses Mathlib’s convergence and real arithmetic and the local count Mbar.",
+      "hypotheses": "Both words range over binary words of length n, so the denominator counts all ordered pairs in the same universe.",
+      "nonvacuity": "Every positive length has possible word pairs and the density is defined on an unbounded set of indices.",
+      "quantifiers": "The second conjunct has a separate existential real limit L and the same natural-index atTop filter.",
+      "scope_and_credit": "The second limit belongs to the same §4 question (1) by Maity and Krishna. The fixed TrureTuring result supplies the witness 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper starts at positive n. Adding the term at n = 0 to each Lean sequence gives the same eventual convergence obligations.",
+      "clause": "joint-existence-question",
+      "conclusion": "An affirmative answer establishes both limit-existence statements together. Each real witness can be chosen separately.",
+      "definitions": "The target is a conjunction of two Tendsto statements at atTop, using the real neighborhood of the corresponding witness.",
+      "dependencies": "The conjunction uses the two local count functions and Mathlib real division, neighborhood filters and natural atTop.",
+      "hypotheses": "Both sequences use the ordered equal-length binary word universe and divide by its cardinality 4^n = 2^{2n}.",
+      "nonvacuity": "The index set contains arbitrarily large lengths and both denominators are positive at every index.",
+      "quantifiers": "There are two real existential witnesses, one for each sequence, and each sequence is indexed by the natural numbers.",
+      "scope_and_credit": "Maity and Krishna ask for both limits in question (1). The cited TrureTuring declaration proves them with witnesses 1 and 0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "793558057a8891f595984d21df4c1c50f86c2b19a5be4da0692f2b2f04475f20",
+  "repository": "lean4human/L4H-20261210-041234-1A38-MaityKrishnaMutualAbelianBorderLimits",
+  "reviewer_operation": "site-review-PAodpZeWu0CeYzHfsk7E35YXl6HhHn_jq7Hfpw2JJog",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen introductory statement, assumptions and Target collectively preserve the complete §4 question (1). The versioned preprint gives abelian equivalence on p. 1, the two directed proper borders and the both/neither events on p. 2, and their counts in §§2–3 on pp. 3 and 25. The question on p. 29 keeps both real limit-existence obligations, with denominator 2^{2n}, which equals 4^n. The two filters preserve the independent border lengths, allow overlap, and distinguish both borders from neither. The single extra natural index zero affects neither limit. Questions (2) and (3) have different domains and are separate enumeration problems. The fixed upstream theorem supplies witnesses for the two existential conclusions.",
+  "source_digest": "0839899d2956a945c81238ec6446479607f033d96050c4137d37a8f7049ab92f",
+  "target_id": "proposition"
+}
