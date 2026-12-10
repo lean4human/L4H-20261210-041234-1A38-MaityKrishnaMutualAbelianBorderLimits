@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix the two-letter alphabet $\\{a,b\\}$.",
+      "id": "binary-ordered-pairs",
+      "lean_fragment": "abbrev MaityKrishnaBorderLimits.Word (n : ℕ) := Fin n → Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two words are abelian equivalent when each letter occurs equally often in both.",
+      "id": "abelian-equivalence",
+      "lean_fragment": "∀ b : Bool,\n    ((List.ofFn p.1).drop (n - r)).count b = ((List.ofFn p.2).take r).count b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An ordered pair $(u,v)$ of words in $\\{a,b\\}^n$ has an internal abelian border if, for some $1\\le r<n$, the length-$r$ suffix of $u$ and prefix of $v$ are abelian equivalent.",
+      "id": "internal-border",
+      "lean_fragment": "def MaityKrishnaBorderLimits.internal {n : ℕ}\n    (p : MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n) : Prop :=\n  ∃ r ∈ Finset.Icc 1 (n - 1), ∀ b : Bool,\n    ((List.ofFn p.1).drop (n - r)).count b = ((List.ofFn p.2).take r).count b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It has an external abelian border if, for some $1\\le s<n$, the length-$s$ prefix of $u$ and suffix of $v$ are abelian equivalent.",
+      "id": "external-border",
+      "lean_fragment": "def MaityKrishnaBorderLimits.external {n : ℕ}\n    (p : MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n) : Prop :=\n  ∃ r ∈ Finset.Icc 1 (n - 1), ∀ b : Bool,\n    ((List.ofFn p.1).take r).count b = ((List.ofFn p.2).drop (n - r)).count b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lengths $r$ and $s$ are chosen independently, and the factors for the two borders may overlap.",
+      "id": "separate-witnesses-and-overlap",
+      "lean_fragment": "(fun p => MaityKrishnaBorderLimits.internal p ∧ MaityKrishnaBorderLimits.external p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $\\mathcal{M}(n)$ count the ordered pairs of length-$n$ binary words with both an internal and an external abelian border.",
+      "id": "both-borders-count",
+      "lean_fragment": "def MaityKrishnaBorderLimits.M (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n)).filter\n    (fun p => MaityKrishnaBorderLimits.internal p ∧ MaityKrishnaBorderLimits.external p)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\overline{\\mathcal{M}}(n)$ count the ordered pairs of length-$n$ binary words with neither border.",
+      "id": "neither-border-count",
+      "lean_fragment": "def MaityKrishnaBorderLimits.Mbar (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n)).filter\n    (fun p => ¬ MaityKrishnaBorderLimits.internal p ∧ ¬ MaityKrishnaBorderLimits.external p)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty}\\frac{\\mathcal{M}(n)}{2^{2n}}",
+      "id": "both-borders-limit",
+      "lean_fragment": "(∃ L : ℝ, Tendsto (fun n : ℕ => (MaityKrishnaBorderLimits.M n : ℝ) / (4 : ℝ) ^ n) atTop (𝓝 L))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty}\\frac{\\overline{\\mathcal{M}}(n)}{2^{2n}}",
+      "id": "neither-border-limit",
+      "lean_fragment": "(∃ L : ℝ, Tendsto (fun n : ℕ => (MaityKrishnaBorderLimits.Mbar n : ℝ) / (4 : ℝ) ^ n) atTop (𝓝 L))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do both real limits\n$$\\lim_{n\\to\\infty}\\frac{\\mathcal{M}(n)}{2^{2n}} \\qquad \\text{and} \\qquad \\lim_{n\\to\\infty}\\frac{\\overline{\\mathcal{M}}(n)}{2^{2n}}$$\nexist?",
+      "id": "joint-existence-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ L : ℝ, Tendsto (fun n : ℕ => (MaityKrishnaBorderLimits.M n : ℝ) / (4 : ℝ) ^ n) atTop (𝓝 L)) ∧\n  (∃ L : ℝ, Tendsto (fun n : ℕ => (MaityKrishnaBorderLimits.Mbar n : ℝ) / (4 : ℝ) ^ n) atTop (𝓝 L))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc5aeca945f8240e6d87639b9b28b2f86a15ee3f",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the two letter-count predicates, counts both events over the full finite universe of ordered word pairs, and states separate real limits for the two normalized counts.",
+      "credit": "Anuran Maity and K. V. Krishna pose the question in arXiv:2509.20773v1, §4 question (1), p. 29. The fixed TrureTuring result proves the existence of both limits with respective witnesses 1 and 0.",
+      "motivation": "Uniformly sampling an ordered pair of length-n binary words produces two natural events, the presence of both abelian borders and the absence of both. The question asks whether these event probabilities stabilize as n tends to infinity.",
+      "statement": "For each positive integer $n$, let $\\mathcal{M}(n)$ count the ordered pairs of length-$n$ binary words with both an internal and an external abelian border. Let $\\overline{\\mathcal{M}}(n)$ count the ordered pairs of length-$n$ binary words with neither border. Do both real limits\n$$\\lim_{n\\to\\infty}\\frac{\\mathcal{M}(n)}{2^{2n}} \\qquad \\text{and} \\qquad \\lim_{n\\to\\infty}\\frac{\\overline{\\mathcal{M}}(n)}{2^{2n}}$$\nexist?",
+      "title": "Limits of Mutual Abelian-Border Densities for Binary Words (Maity–Krishna, Question 1)"
+    },
+    "zh": {
+      "contribution": "冻结目标用逐字母计数定义两种边界，在全部有序词对中分别计数，并为两个归一化序列分别量化实数极限。",
+      "credit": "原题出自 Anuran Maity 与 K. V. Krishna 的 arXiv:2509.20773v1 第 4 节第 (1) 问，第 29 页。固定的 TrureTuring 定理给出两个极限的存在性，见证值依次为 1 与 0。",
+      "motivation": "在长度相同的二元词有序对中均匀抽样，可以研究同时出现两种阿贝尔边界和两种边界均不出现的概率。原题询问词长趋于无穷时这两个概率是否都收敛。",
+      "statement": "对每个正整数 $n$，令 $\\mathcal{M}(n)$ 为同时具有内部和外部阿贝尔边界的长度为 $n$ 的二元词有序对数，令 $\\overline{\\mathcal{M}}(n)$ 为这两种边界均不存在的长度为 $n$ 的二元词有序对数。以下两个实数极限是否都存在？\n$$\\lim_{n\\to\\infty}\\frac{\\mathcal{M}(n)}{2^{2n}} \\qquad \\text{和} \\qquad \\lim_{n\\to\\infty}\\frac{\\overline{\\mathcal{M}}(n)}{2^{2n}}$$",
+      "title": "二元词对的互阿贝尔边界密度极限（Maity–Krishna 第 1 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041234-1A38-MaityKrishnaMutualAbelianBorderLimits",
+  "review_scope": {
+    "boundary_cases": "The proper-length interval is empty at n = 0 and n = 1. At n = 1 the counts are 0 and 4 as in the paper. Extending the sequences by one term at n = 0 preserves both atTop limits.",
+    "correspondence": {
+      "conclusion": "The statement is the conjunction of two independent existential real limits at infinity for M and Mbar, each normalized by the total number of ordered pairs.",
+      "correspondence": "Fin n → Bool represents a length-n binary word. The two take/drop predicates compare every letter count, and the two finite filters and real Tendsto clauses preserve the events and denominator 4^n = 2^{2n}.",
+      "definitions": "The first paragraph of p. 1 defines abelian equivalence by letter counts. Definitions 1.1–1.2 on p. 2 give the border orientations and both/neither events. The openings of §§2–3 on pp. 3 and 25 name the counts.",
+      "hypotheses": "At each positive index the words are ordered, binary and of the same length. Each border uses an independently chosen positive proper length. The corresponding factors may overlap.",
+      "reviewer": "site-review-PAodpZeWu0CeYzHfsk7E35YXl6HhHn_jq7Hfpw2JJog",
+      "scope": "The scope is the complete existence question (1). The unequal-length binary and non-binary enumeration questions are separate items (2) and (3) in the Conclusion.",
+      "source_statement": "Maity and Krishna, arXiv:2509.20773v1, §4 (Conclusion), question (1), printed and PDF p. 29, ask whether both normalized counts converge."
+    },
+    "dependencies": "The target imports Mathlib and defines both predicates and counts locally. The separate proof submission cites the fixed TrureTuring result as a proof of the same target.",
+    "domains": "Word pairs range over the product of two copies of Fin n → Bool. Lengths start at one in the manuscript, while the natural-index Lean sequences also assign the zero term.",
+    "nonvacuity": "The ordered-pair space has 4^n elements at every index. For n ≥ 2 the equal constant words exhibit both borders, and different constant words exhibit neither.",
+    "preparer": "site-publication-bc5aeca945f8240e6d87639b9b28b2f86a15ee3f",
+    "reviewer": "site-review-PAodpZeWu0CeYzHfsk7E35YXl6HhHn_jq7Hfpw2JJog",
+    "source_sha256": "0839899d2956a945c81238ec6446479607f033d96050c4137d37a8f7049ab92f",
+    "target_digest": "d9cdc340be981b49ed681cd8946dac241da257a17114e1aa1529b4f0dbad5aa2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anuran Maity",
+      "K. V. Krishna"
+    ],
+    "locator": "§4 (Conclusion), question (1), printed p. 29 (PDF p. 29).",
+    "path": "README.md",
+    "prior_credit": "Maity and Krishna ask for the two limits in §4, question (1), of the cited preprint. The fixed TrureTuring theorem MutualAbelianBorderDensity.result proves their existence, with limit 1 for the count of pairs with both borders and 0 for the count of pairs with neither border.",
+    "revision": "bc5aeca945f8240e6d87639b9b28b2f86a15ee3f",
+    "sha256": "0839899d2956a945c81238ec6446479607f033d96050c4137d37a8f7049ab92f"
+  },
+  "source_digest": "0839899d2956a945c81238ec6446479607f033d96050c4137d37a8f7049ab92f",
+  "sources": {
+    "README.md": {
+      "sha256": "0839899d2956a945c81238ec6446479607f033d96050c4137d37a8f7049ab92f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset Filter\nopen scoped Topology\n\nabbrev MaityKrishnaBorderLimits.Word (n : ℕ) := Fin n → Bool\n\n/-- A proper suffix of the first word and a proper prefix of the second have\nthe same letter counts at some positive length. -/\ndef MaityKrishnaBorderLimits.internal {n : ℕ}\n    (p : MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n) : Prop :=\n  ∃ r ∈ Finset.Icc 1 (n - 1), ∀ b : Bool,\n    ((List.ofFn p.1).drop (n - r)).count b = ((List.ofFn p.2).take r).count b\n\n/-- A proper prefix of the first word and a proper suffix of the second have\nthe same letter counts at some positive length. -/\ndef MaityKrishnaBorderLimits.external {n : ℕ}\n    (p : MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n) : Prop :=\n  ∃ r ∈ Finset.Icc 1 (n - 1), ∀ b : Bool,\n    ((List.ofFn p.1).take r).count b = ((List.ofFn p.2).drop (n - r)).count b\n\nprivate instance {n : ℕ}\n    (p : MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n) :\n    Decidable (MaityKrishnaBorderLimits.internal p) := by\n  unfold MaityKrishnaBorderLimits.internal\n  infer_instance\n\nprivate instance {n : ℕ}\n    (p : MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n) :\n    Decidable (MaityKrishnaBorderLimits.external p) := by\n  unfold MaityKrishnaBorderLimits.external\n  infer_instance\n\n/-- The number of ordered pairs with both kinds of border. -/\ndef MaityKrishnaBorderLimits.M (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n)).filter\n    (fun p => MaityKrishnaBorderLimits.internal p ∧ MaityKrishnaBorderLimits.external p)).card\n\n/-- The number of ordered pairs with neither kind of border. -/\ndef MaityKrishnaBorderLimits.Mbar (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (MaityKrishnaBorderLimits.Word n × MaityKrishnaBorderLimits.Word n)).filter\n    (fun p => ¬ MaityKrishnaBorderLimits.internal p ∧ ¬ MaityKrishnaBorderLimits.external p)).card\n\n/-- Both normalized counts converge in the reals. -/\ndef wishpool_target_prop : Prop :=\n  (∃ L : ℝ, Tendsto (fun n : ℕ => (MaityKrishnaBorderLimits.M n : ℝ) / (4 : ℝ) ^ n) atTop (𝓝 L)) ∧\n  (∃ L : ℝ, Tendsto (fun n : ℕ => (MaityKrishnaBorderLimits.Mbar n : ℝ) / (4 : ℝ) ^ n) atTop (𝓝 L))\n",
+    "state": "preparing",
+    "target_digest": "d9cdc340be981b49ed681cd8946dac241da257a17114e1aa1529b4f0dbad5aa2"
+  },
+  "target_id": "proposition"
+}
