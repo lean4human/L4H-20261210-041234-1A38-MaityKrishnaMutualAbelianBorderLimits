@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041234-1A38-MaityKrishnaMutualAbelianBorderLimits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $\\mathcal{M}(n)$ count the ordered pairs of length-$n$ binary words with both an internal and an external abelian border. Let $\\overline{\\mathcal{M}}(n)$ count the ordered pairs of length-$n$ binary words with neither border. Do both real limits\n$$\\lim_{n\\to\\infty}\\frac{\\mathcal{M}(n)}{2^{2n}} \\qquad \\text{and} \\qquad \\lim_{n\\to\\infty}\\frac{\\overline{\\mathcal{M}}(n)}{2^{2n}}$$\nexist?",
+          "title": "Limits of Mutual Abelian-Border Densities for Binary Words (Maity–Krishna, Question 1)",
+          "value": "The limits describe the long-word probabilities of seeing both border types or neither when an ordered pair of binary words is sampled uniformly."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $\\mathcal{M}(n)$ 为同时具有内部和外部阿贝尔边界的长度为 $n$ 的二元词有序对数，令 $\\overline{\\mathcal{M}}(n)$ 为这两种边界均不存在的长度为 $n$ 的二元词有序对数。以下两个实数极限是否都存在？\n$$\\lim_{n\\to\\infty}\\frac{\\mathcal{M}(n)}{2^{2n}} \\qquad \\text{和} \\qquad \\lim_{n\\to\\infty}\\frac{\\overline{\\mathcal{M}}(n)}{2^{2n}}$$",
+          "title": "二元词对的互阿贝尔边界密度极限（Maity–Krishna 第 1 问）",
+          "value": "这两个极限描述等长二元词的有序对在均匀抽样、词长趋于无穷时，同时具有两种边界和两种边界均不存在的概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anuran Maity",
+          "K. V. Krishna"
+        ],
+        "locator": "§4 (Conclusion), question (1), printed p. 29 (PDF p. 29).",
+        "path": "README.md",
+        "prior_credit": "Maity and Krishna ask for the two limits in §4, question (1), of the cited preprint. The fixed TrureTuring theorem MutualAbelianBorderDensity.result proves their existence, with limit 1 for the count of pairs with both borders and 0 for the count of pairs with neither border.",
+        "revision": "bc5aeca945f8240e6d87639b9b28b2f86a15ee3f",
+        "sha256": "0839899d2956a945c81238ec6446479607f033d96050c4137d37a8f7049ab92f"
+      },
+      "state": "preparing",
+      "target_digest": "d9cdc340be981b49ed681cd8946dac241da257a17114e1aa1529b4f0dbad5aa2"
+    }
+  }
 }
